@@ -312,7 +312,7 @@ Para evitar **conflictos de direcciones IP**, las direcciones configuradas manua
 
 >[!question] A107.3 Configuración servidor DHCP
 >1. En el esquema de red de la actividad A107.2, añade la etiqueta `DHCP` debajo de cada dispositivo que obtenga su configuración de red automáticamente.
->2. Identifica en el esquema el dispositivo que actúa como **servidor DHCP**. Configura el servicio y anota los valores de estos parámetros:
+>2. Identifica en el esquema el dispositivo que actúa como servidor DHCP. Escribe debajo del dispositivo **Servidor DHCP**. Configura el servicio y anota los valores de estos parámetros:
    > 	- **Dirección IP inicial** del rango de asignación.
    > 	- **Número de direcciones IP** que puede asignar el servidor.
    > 	- **Tiempo de concesión** (_lease time_), con su unidad.
@@ -337,4 +337,173 @@ Es interesante destacar que lo que habitualmente denominamos _router_ doméstico
 |**Punto de acceso WiFi**|Permite la conexión inalámbrica a la red local.|
 
 Además, suele incorporar servicios como DHCP, retransmisión DNS, NAT y cortafuegos.
+
+# 5. Infraestructura de una red inalámbrica
+
+Hasta ahora hemos estudiado cómo interconectar dispositivos mediante cables de red Ethernet y cómo configurar los parámetros necesarios para que puedan comunicarse dentro de una red de área local y acceder a Internet.
+
+Sin embargo, muchos de los dispositivos que utilizamos habitualmente, como teléfonos móviles, tablets, ordenadores portátiles o dispositivos domóticos, necesitan conectarse a la red sin utilizar cables.
+
+Una **WLAN (Wireless Local Area Network)** es una red de área local inalámbrica en la que los dispositivos se comunican mediante ondas electromagnéticas, en lugar de utilizar cables de red.
+
+La tecnología más utilizada para implementar este tipo de redes es **Wi-Fi**, basada en la familia de estándares IEEE 802.11.
+
+## 5.1 Wi-Fi e Internet
+
+Aunque habitualmente utilizamos los términos Wi-Fi e Internet como si fueran sinónimos, hacen referencia a conceptos diferentes:
+
+- **Wi-Fi:** tecnología que permite conectar dispositivos a una red local de forma inalámbrica.
+- **Internet:** red mundial que interconecta millones de redes y dispositivos.
+
+Por tanto, podemos estar conectados a una red Wi-Fi sin disponer de acceso a Internet. En esta situación, podríamos seguir comunicándonos con otros dispositivos de nuestra red local, como una impresora de red o un servidor de archivos, siempre que la configuración de la red lo permita.
+
+## 5.2 Infraestructura de una red inalámbrica
+### 5.2.1. Punto de acceso inalámbrico (AP)
+
+Un **punto de acceso inalámbrico (Access Point o AP)** es un dispositivo de interconexión que permite conectar dispositivos inalámbricos a una red de área local.
+
+Su función es similar a la de un switch en una red cableada, aunque utiliza ondas electromagnéticas para comunicarse con los dispositivos inalámbricos.
+
+**Generalmente, un punto de acceso se conecta mediante un cable Ethernet a un switch de la red local.**
+![[recursos/puntosdeacceso.png]]
+
+Un punto de acceso no necesita realizar las funciones de un router ni de un servidor DHCP. Su función principal es proporcionar conectividad inalámbrica a una red existente.
+
+### 5.2.2 Adaptador de red inalámbrico
+
+Para conectarse a una red Wi-Fi, los dispositivos deben disponer de un adaptador de red inalámbrico.
+
+Este adaptador se encarga de transmitir y recibir información mediante ondas electromagnéticas.
+
+Actualmente, la mayoría de los teléfonos móviles, tablets y ordenadores portátiles incorporan un adaptador inalámbrico.
+
+### 5.2.3 El router inalámbrico del ISP
+
+Como hemos comentado en el punto anterior, en redes domésticas y pequeñas oficinas (SOHO), no es habitual disponer de un dispositivo independiente para realizar cada una de las funciones de interconexión.
+
+El router que nos proporciona nuestro proveedor de Internet (ISP) suele integrar varios dispositivos en un único equipo:
+
+|Componente|Función|
+|---|---|
+|Router|Interconecta nuestra red local con otras redes.|
+|Switch|Interconecta dispositivos mediante cables Ethernet.|
+|Punto de acceso|Interconecta dispositivos mediante Wi-Fi.|
+|ONT integrada, si dispone de ella|Termina la conexión de fibra óptica del operador.|
+
+Además, suele proporcionar servicios como DHCP, NAT y cortafuegos.
+
+## 5.3 Características de las comunicaciones Wi-Fi
+
+### 5.3.1 Bandas de frecuencia
+Las comunicaciones inalámbricas utilizan ondas electromagnéticas para transmitir información entre los dispositivos.
+
+Una de las características de estas ondas es su **frecuencia**, que indica el número de oscilaciones que realiza una onda en un segundo. **Se mide en hercios (Hz)**.
+
+En las comunicaciones Wi-Fi se utilizan frecuencias del orden de los gigahercios (GHz). Un gigahercio equivale a mil millones de hercios.
+
+Las redes Wi-Fi utilizan principalmente tres bandas de frecuencia.
+
+**Banda de 2,4 GHz**
+- Es una banda ampliamente utilizada, no solo por dispositivos Wi-Fi, sino también por otros dispositivos que utilizan comunicaciones inalámbricas, como Bluetooth.
+- Sus principales características son un **mayor alcance**, **mayor capacidad para atravesar obstáculos** y una **mayor probabilidad de sufrir interferencias** debido a la cantidad de dispositivos que la utilizan.
+
+**Banda de 5 GHz**
+- Permite **alcanzar mayores velocidades de transmisión** en muchas configuraciones y dispone de más canales que la banda de 2,4 GHz.
+- Sin embargo, generalmente presenta un **menor alcance y una mayor dificultad para atravesar paredes y otros obstáculos**.
+
+**Banda de 6 GHz**
+- Proporciona espectro adicional para las comunicaciones Wi-Fi, lo que permite disponer de más canales y reducir la congestión.
+- Requiere que tanto el punto de acceso como el dispositivo inalámbrico sean compatibles con esta banda.
+
+| Característica            | 2,4 GHz  | 5 GHz | 6 GHz             |
+| ------------------------- | -------- | ----- | ----------------- |
+| Alcance habitual          | Alto     | Medio | Menor             |
+| Penetración de obstáculos | Buena    | Media | Menor             |
+| Velocidad potencial       | Menor    | Alta  | Alta              |
+| Congestión habitual       | Alta     | Menor | Generalmente baja |
+| Compatibilidad            | Muy alta | Alta  | Más limitada      |
+### 5.3.2 Estándares Wi-Fi
+
+A lo largo del tiempo, la tecnología Wi-Fi ha ido evolucionando, mejorando la velocidad de transmisión, la eficiencia de las comunicaciones y la capacidad para gestionar múltiples dispositivos conectados simultáneamente.
+
+Estas mejoras se encuentran recogidas en los estándares desarrollados por el IEEE (_Institute of Electrical and Electronics Engineers_), concretamente en la familia de estándares IEEE 802.11.
+
+Para facilitar su identificación comercial, se utilizan denominaciones como Wi-Fi 5, Wi-Fi 6 o Wi-Fi 7.
+
+| Denominación | Estándar IEEE | Bandas de frecuencia   |                                              |
+| ------------ | ------------- | ---------------------- | -------------------------------------------- |
+| Wi-Fi 4      | 802.11n       | 2,4 y 5 GHz            | Generalización de las redes de doble banda   |
+| Wi-Fi 5      | 802.11ac      | 5 GHz                  | Mayor velocidad de transmisión en 5 GHz.     |
+| Wi-Fi 6      | 802.11ax      | 2,4 y 5 GHz            | Mayor eficiencia con múltiples dispositivos. |
+| Wi-Fi 6E     | 802.11ax      | Amplía Wi-Fi 6 a 6 GHz | Incorporación de 6 GHz en Wi-Fi 6E.          |
+| Wi-Fi 7      | 802.11be      | 2,4, 5 y 6 GHz         | Incorporación de 6 GHz en Wi-Fi 6E.          |
+Para aprovechar las ventajas de un determinado estándar, tanto el punto de acceso como el adaptador inalámbrico deben ser compatibles con él.
+
+Por ejemplo, si disponemos de un router Wi-Fi 7 y un ordenador portátil Wi-Fi 5, la comunicación podrá establecerse utilizando un estándar compatible con ambos, pero no se podrán aprovechar todas las ventajas de Wi-Fi 7.
+
+>[!info] Recurso
+>En el siguiente [enlace](https://www.netspotapp.com/es/blog/wifi-standards/#IEEE_802_11_y_The_Standards_Body) puedes encontrar una tabla comparativa de los principales estándares de redes inalámbricas, incluyendo sus características técnicas, velocidades máximas de transmisión de datos y frecuencias de operación
+
+### 5.3.3 Velocidad de conexión
+Cuando consultamos las características técnicas de un router o de un adaptador de red inalámbrico, encontramos valores de velocidad expresados en Mbps o Gbps.
+
+
+
+También debemos distinguir la velocidad de nuestra red Wi-Fi de la velocidad de acceso a Internet contratada con el ISP.
+
+## 5.4 Canales de comunicación e interferencias
+
+### 5.4.1 Canales Wi-Fi
+Dentro de cada banda de frecuencia existen diferentes **canales de comunicación**.
+Un canal es una porción de la banda de frecuencia que utiliza un punto de acceso para comunicarse con los dispositivos inalámbricos.
+Podemos utilizar como símil una carretera con varios carriles. Todos los vehículos circulan por la misma carretera, pero distribuirlos entre diferentes carriles permite organizar mejor el tráfico.
+En la banda de 2,4 GHz, en España se pueden utilizar habitualmente 13 canales.
+Sin embargo, estos canales no son completamente independientes, ya que las frecuencias utilizadas por algunos de ellos se solapan.
+
+![[recursos/canales wifi.png]]
+
+El ancho de banda de las **redes WiFi de 5GHz** es mucho más amplio que el de las de 2,4GHz, lo que permite tener hasta 24 canales que no se solapan entre sí.
+
+Otra característica de las redes wifi de 5GHz, es la posibilidad de **combinar canales en 40, 80 y 160MHz**, lo que permite aumentar la velocidad de transmisión de datos, aunque a costa de reducir el alcance de la señal.
+
+### 5.4.2 Interferencias y congestión
+Las comunicaciones inalámbricas pueden verse afectadas por diferentes factores:
+
+- Otros puntos de acceso Wi-Fi cercanos.
+- Dispositivos Bluetooth y otros equipos que utilizan frecuencias similares.
+- Electrodomésticos, como los hornos microondas, especialmente en la banda de 2,4 GHz.
+- La existencia de numerosos dispositivos transmitiendo simultáneamente.
+
+Las interferencias y la congestión pueden provocar una disminución de la velocidad, un aumento del tiempo de respuesta o incluso interrupciones de la conexión.
+
+Debemos diferenciar :
+
+- **Velocidad máxima teórica:** velocidad máxima que puede alcanzar una tecnología en determinadas condiciones ideales.
+- **Velocidad efectiva de transmisión:** velocidad real a la que podemos transferir información, atendiendo a las interferencias y congestión existentes.
+
+### 5.4.3 Factores que afectan a la cobertura
+
+- **Distancia**. A medida que nos alejamos del punto de acceso, la intensidad de la señal recibida generalmente disminuye.
+- **Obstáculos**. Las paredes, techos y elementos metálicos pueden atenuar la señal. Algunos materiales, como el hormigón armado, dificultan especialmente su propagación.
+- **Ubicación del punto de acceso**. Una ubicación elevada, despejada y próxima al centro de la zona que queremos cubrir suele proporcionar mejores resultados.
+- **Interferencias.** Una ubicación elevada, despejada y próxima al centro de la zona que queremos cubrir suele proporcionar mejores resultados.
+
+### 5.4.4 Intensidad de la señal Wi-Fi
+
+Habitualmente, nuestros dispositivos representan la intensidad de la señal Wi-Fi mediante un icono formado por varias barras o arcos.
+
+Sin embargo, para realizar un análisis técnico de una red inalámbrica necesitamos una medida más precisa.
+
+La intensidad de la señal recibida suele expresarse en **dBm (decibelios referidos a un milivatio)**.
+
+En las comunicaciones Wi-Fi, los valores de intensidad de señal que recibimos habitualmente son negativos.
+
+Debemos tener en cuenta que cuanto más próximo a cero sea el valor, mayor será la potencia de la señal recibida.
+![[recursos/intensidadseñal.png]]
+
+
+Una señal inferior a −80 dBm puede resultar insuficiente para mantener una conexión estable, mientras que una señal próxima a −50 dBm suele proporcionar buenas condiciones de comunicación.
+
+>[!warning] ¿Una mayor intensidad de señal implica siempre una mayor velocidad de conexión?
+>No necesariamente. Podemos recibir una señal muy intensa de un punto de acceso y, sin embargo, tener una conexión lenta debido a la congestión del canal, las interferencias o las limitaciones de acceso a Internet.
 

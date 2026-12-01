@@ -123,9 +123,9 @@ Imaginemos que nuestro cliente dispone de los siguientes equipos:
 >- Ordenadores e impresora.
 >- Punto de acceso Wi-Fi, integrado en el router o independiente.
 >- Dispositivos móviles y portátiles.
->
+>- Leyenda en donde se indique las características de la simbología para el cable Ethernet y conexión inalámbrica.
 > **Entrega**
->Guarda el esquema en PDF con el nombre `P1_Esquema_Conectividad.docx` en la carpeta `03_Redes` de DigiLab Solutions.
+>Esta actividad consta de varias partes. Guarda el esquema en local para poder completar las siguientes actividades. Posteriormente deberá ser incluido en un archivo con el nombre `P1_Esquema_Conectividad.docx` en la carpeta `03_Redes` de DigiLab Solutions.
 
 ## 2.3 Direcciones MAC
 
@@ -290,8 +290,9 @@ Cuando escribimos `www.ua.es` en el navegador para visitar la web de la Universi
 En una red doméstica, lo habitual es utilizar los servidores DNS del proveedor de Internet. También podemos configurar un **servicio DNS público y gratuito**, como Google Public DNS, cuyas direcciones IPv4 son `8.8.8.8` y `8.8.4.4`.
 
 >[!question] A107.2 (CE1) Direccionamiento de equipos
->1. Configura únicamente los **equipos conectados por cable** en el esquema de red que diseñaste en la actividad A107.1. Asigna a cada uno una **dirección IP distinta** dentro de la red `192.168.X.0/24`, con la máscara de subred `255.255.255.0`. Sustituye `X` por el número del ordenador del aula que estás utilizando y emplea ese mismo valor en todo el esquema.
->2. Añade la etiqueta `NAT` junto al dispositivo del esquema que realiza la **traducción de direcciones de red**.
+>1. Configura únicamente los **equipos conectados por cable** en el esquema de red que diseñaste en la actividad A107.1. Asigna a cada uno una **dirección IP distinta** dentro de la red `192.168.X.0/24`, con la **máscara de red** correspondiente, **puerta de enlace** y **DNS**. Sustituye `X` por el número del ordenador del aula que estás utilizando y emplea ese mismo valor en todo el esquema.
+>2. Configura la **IP LAN del router ISP**.
+>3. Añade la etiqueta `NAT` junto al dispositivo del esquema que realiza la **traducción de direcciones de red**.
 
 ### 3.1 DHCP (_Dynamic Host Configuration Protocol_)
 

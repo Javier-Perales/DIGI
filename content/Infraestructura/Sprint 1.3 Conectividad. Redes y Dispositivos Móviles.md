@@ -339,6 +339,27 @@ Es interesante destacar que lo que habitualmente denominamos _router_ doméstico
 
 Además, suele incorporar servicios como DHCP, retransmisión DNS, NAT y cortafuegos.
 
+>[!question] A107.4 Configuración del router ISP
+> 1. Crea el archivo `P1_Esquema_Conectividad.docx` en la carpeta `03_Redes` de DigiLab Solutions. El contenido del documento deberá se organizará con las siguientes secciones (formato título):
+> 	- 1.Diagrama lógico de red.
+> 	- 2.Configuración de red del equipo PC1.
+> 	- 3.Configuración de red del portátil.
+> 	- 4.Configuración de red del Router ISP.
+> 	- 5.Configuración del servicio DHCP.
+> 	- 6.Configuración de la red inalámbrica.
+> 2. Inserta debajo del título 1. Diagrama lógico de red, el esquema realizado en las actividades 107.1, 107.2 y 107.3
+> 3. En el apartado de Configuración de red del equipo PC1, inserta una captura con la configuración estática **correspondiente a tu esquema**. Haz uso de esta [[recursos/simuladorREDETH/ipv4.html|web]]
+> 4. En el apartado de configuración de la red portátil, haz lo correspondiente utilizando nuevamente la web anterior.
+> 5. Para la configuración del router accede al simulador del [TP-Link XC220-G3v](https://emulator.tp-link.com/Emulator_0515/index.htm)
+> 	- **IP LAN del router** (apartado 4 del documento). Configura la IP y máscara.
+> 	- **Servicio DHCP** (apartado 5 del documento). Configura la ip inicial y final del intervalo. Tiempo de concesión, puerta de enlace y DNSs.
+>
+> **OJO: Los datos de configuración deben coincidir con los indicados en el esquema**
+
+
+
+
+
 # 5. Infraestructura de una red inalámbrica
 
 Hasta ahora hemos estudiado cómo interconectar dispositivos mediante cables de red Ethernet y cómo configurar los parámetros necesarios para que puedan comunicarse dentro de una red de área local y acceder a Internet.

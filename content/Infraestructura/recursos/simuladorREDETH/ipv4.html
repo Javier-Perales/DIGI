@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conexiones de red · DigiLab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",Tahoma,Arial,sans-serif;color:#142738;background:#ecf2f7;accent-color:#006cb5}
+body{margin:0;min-height:100vh}
+header{background:#102e48;color:white;padding:13px clamp(14px,4vw,48px);display:flex;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:650}.sub{color:#c6d9e8;font-size:14px;border-left:1px solid #718a9f;padding-left:12px}
+main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px) clamp(12px,3vw,34px)}
+h1{font-size:clamp(24px,4vw,37px);letter-spacing:-.035em;margin:0 0 7px;font-weight:600}
+p{margin:0 0 14px} .intro{color:#43586b;margin-bottom:20px}
+.tools,.bar,.titlebar,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{margin-bottom:18px}.tools label{display:flex;align-items:center;gap:7px}.tools button{margin-left:auto}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button{color:#152331;background:#f4f4f4;border:1px solid #aeb8bf;padding:6px 13px;border-radius:3px}
+button:hover{background:#e2eef8;border-color:#6298be}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #006cb5;outline-offset:2px}
+select,input[type=number]{border:1px solid #a3b2bd;border-radius:3px;padding:5px 8px;background:white;color:#182a38}input[type=number]{width:70px}
+.window{background:white;border:1px solid #a8b7c3;border-radius:7px;box-shadow:0 6px 22px #18354813;overflow:hidden}
+.titlebar{padding:10px 15px;font-size:14px;min-height:38px;background:#fff}.bar{background:#f6f8fa;border-block:1px solid #d6dfe5;padding:9px 16px;font-size:14px;color:#455868}
+.monitor{display:inline-block;width:21px;height:15px;background:linear-gradient(145deg,#8ad8fa,#0074b6);border:1.5px solid #1c516f;border-radius:2px;position:relative;vertical-align:middle;flex-shrink:0;margin-bottom:3px}
+.monitor:after{content:"";position:absolute;bottom:-4px;left:25%;width:50%;border-bottom:2px solid #417185}
+.mainpanel{padding:24px;min-height:205px}.mainpanel h2{color:#17659a;font-size:16px;font-weight:500;display:flex;align-items:center;gap:12px}.mainpanel h2:after{content:"";flex:1;border-top:1px solid #d4dfe8}
+.adapter{display:flex;align-items:center;gap:17px;text-align:left;background:#e6f3fd;border-color:#9fc6e1;min-width:min(100%,285px);padding:15px 20px}
+.adapter .monitor{transform:scale(1.35);margin:0 5px}
+.adapter strong,.adapter small{display:block}.adapter small{color:#455d6d;font-size:13px}
+.foot{padding:9px 18px;font-size:13px;color:#476174;background:#f5f8fa;border-top:1px solid #e0e6ea}
+details{margin-top:18px;color:#344d61;font-size:14px}summary{cursor:pointer;font-weight:600;color:#1f5378}details p{margin:8px 0}
+dialog{padding:0;border:1px solid #87939b;border-radius:4px;background:#f1f1f1;color:#171c20;box-shadow:0 14px 42px #10273642;width:min(454px,calc(100% - 16px));max-height:95vh;overflow:auto;font:14px/1.4 "Segoe UI",Tahoma,Arial,sans-serif}
+dialog::backdrop{background:#24466130}
+dialog .titlebar{flex-wrap:nowrap;justify-content:space-between;padding:6px 8px 6px 13px;gap:5px}
+.close{background:white;border:0;padding:1px 9px;font-size:19px;border-radius:0}.close:hover{background:#c93831;color:white}
+.inner{padding:10px 13px 12px}.tab{background:#fff;border:1px solid #aaa;border-bottom:0;display:table;padding:3px 12px;position:relative;top:1px}
+.pane{background:white;border:1px solid #aaa;padding:15px 12px}.pane p{margin:0 0 11px}.actions{justify-content:flex-end;margin-top:12px}.actions button{min-width:80px;padding:4px 11px}.primary{border:2px solid #0074bd}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset:last-child{margin:0}.option{display:block;padding:2px 0}.option input{vertical-align:middle;margin:0 5px 1px 0}
+.fields{margin:5px 0 2px 19px;display:grid;grid-template-columns:1fr minmax(110px,144px);gap:5px;align-items:center}
+.fields input{font-family:Consolas,"Liberation Mono",monospace;width:100%;min-width:0;padding:2px 6px;border:1px solid #8b9399;border-radius:1px;text-align:center;letter-spacing:.03em}
+.fields.off{color:#747b81}.fields input:disabled{background:#f3f3f3;color:#7a8389}.error{color:#9e2727;margin:8px 0 0}.error:empty{display:none}
+.list{border:1px solid #a4acb1;background:white;margin:7px 0;padding:6px;line-height:1.9}.item{display:block;color:#546473}.protocol{display:block;width:100%;text-align:left;background:#d9ecfb;border:1px solid #86b9dd;padding:2px 5px}.desc{color:#435562;font-size:13px;margin-top:10px}
+#terminal{width:min(650px,calc(100% - 16px));background:#101820;color:#f6f8fb}#terminal .titlebar{color:#182a38}
+.console{padding:15px;font:14px/1.55 Consolas,"Liberation Mono",monospace}.scroll{max-height:46vh;min-height:145px;overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.console form{display:flex;align-items:center;margin-top:8px;gap:4px}.console input{min-width:0;flex:1;color:#fff;background:transparent;border:0;font:inherit}.console button{font:13px "Segoe UI",sans-serif}
+@media(max-width:520px){header{padding:10px 12px}.sub{font-size:12px}.mainpanel{padding:13px}.tools{gap:7px}.tools button{margin-left:0}.fields{margin-left:4px;grid-template-columns:1fr 112px}dialog .pane{padding:11px 9px}.intro{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><span class="brand">DigiLab</span><span class="sub">Digitalización · 4.º ESO</span></header>
+<main>
+<h1>Configuración de red</h1>
+<p class="intro">Selecciona tu puesto de aula y abre las propiedades del adaptador Ethernet.</p>
+<div class="tools"><label>Puesto de aula <input id="station" type="number" min="0" max="255" value="1" required></label>
+<label>Ordenador <select id="pc"><option value="0">PC-01</option><option value="1">PC-02</option></select></label>
+<button id="cmd">Símbolo del sistema</button></div>
+<section class="window" aria-label="Conexiones de red"><div class="titlebar"><span class="monitor" aria-hidden="true"></span> Conexiones de red</div>
+<div class="bar">Panel de control › Redes e Internet › Conexiones de red</div>
+<div class="mainpanel"><h2>Adaptadores de red</h2>
+<button class="adapter" id="adapter" aria-label="Abrir propiedades de Ethernet"><span class="monitor" aria-hidden="true"></span><span><strong>Ethernet</strong><small>Red de oficina</small><small>Adaptador Gigabit Ethernet</small></span></button></div>
+<div id="status" class="foot" role="status"></div></section>
+<details><summary>Datos de la red de prácticas</summary><p id="scenario"></p><p>Los dos ordenadores pertenecen a la misma LAN simulada. Puedes hacer ping al router y al otro PC. Las pruebas se ejecutan dentro de esta página. Cada puesto conserva sus cambios mientras la página siga abierta.</p></details>
+</main>
+<dialog id="ether" aria-labelledby="etitle"><div class="titlebar"><span id="etitle">Propiedades de Ethernet</span><button class="close" aria-label="Cerrar propiedades de Ethernet">×</button></div>
+<div class="inner"><span class="tab">Funciones de red</span><div class="pane"><p>Conectar usando</p><p><span class="monitor"></span> Adaptador Gigabit Ethernet</p>
+Este equipo usa los siguientes elementos<div class="list"><span class="item">☑ Cliente para redes Microsoft</span><span class="item">☑ Programador de paquetes QoS</span><button class="protocol" id="proto">☑ Protocolo de Internet versión 4 (TCP/IPv4)</button></div>
+<div class="row" style="justify-content:flex-end"><button id="props">Propiedades</button></div></div><div class="actions"><button id="ethok" class="primary">Aceptar</button><button class="close-plain">Cancelar</button></div></div></dialog>
+<dialog id="ipv4" aria-labelledby="vtitle"><div class="titlebar"><span id="vtitle">Propiedades: Protocolo de Internet versión 4 (TCP/IPv4)</span><button class="close" aria-label="Cerrar propiedades IPv4">×</button></div>
+<form id="settings" class="inner"><span class="tab">General</span><div class="pane"><p>Si la red admite DHCP, puedes obtener la configuración IP automáticamente.</p>
+<fieldset aria-label="Asignación de dirección IP"><label class="option"><input type="radio" name="ipmode" value="auto">Obtener una dirección IP automáticamente</label>
+<label class="option"><input type="radio" name="ipmode" value="manual">Usar la siguiente dirección IP:</label>
+<div class="fields" id="addresses"><label for="ip">Dirección IP:</label><input id="ip"><label for="mask">Máscara de subred:</label><input id="mask"><label for="gw">Puerta de enlace predeterminada:</label><input id="gw"></div></fieldset>
+<fieldset aria-label="Asignación de DNS"><label class="option"><input type="radio" name="dnsmode" value="auto">Obtener la dirección del servidor DNS automáticamente</label>
+<label class="option"><input type="radio" name="dnsmode" value="manual">Usar las siguientes direcciones de servidor DNS:</label>
+<div class="fields" id="resolvers"><label for="dns">Servidor DNS preferido:</label><input id="dns"><label for="alt">Servidor DNS alternativo:</label><input id="alt"></div></fieldset></div>
+<p class="error" id="error" role="alert"></p><div class="actions"><button class="primary" type="submit">Aceptar</button><button class="close-plain" type="button">Cancelar</button></div></form></dialog>
+<dialog id="terminal" aria-labelledby="ctitle"><div class="titlebar"><span id="ctitle">Símbolo del sistema</span><button class="close" aria-label="Cerrar consola">×</button></div>
+<div class="console"><div class="scroll"><pre id="log" role="log"></pre></div><form id="command"><label for="line">C:\Aula&gt;</label><input id="line" autocomplete="off" spellcheck="false"><button>Ejecutar</button></form></div></dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('settings');
+const keys = ['ip','mask','gw','dns','alt'];
+const stations = new Map();
+let number = 1;
+let client = 0;
+let draft;
+function defaults(){
+  return {ipmode:'auto',dnsmode:'auto',ip:'',mask:'',gw:'',dns:'',alt:''};
+}
+function pair(){
+  if(!stations.has(number)) stations.set(number,[defaults(),defaults()]);
+  return stations.get(number);
+}
+function address(host){return '192.168.'+number+'.'+host;}
+function effective(index){
+  const c={...pair()[index]};
+  if(c.ipmode==='auto') Object.assign(c,{ip:address(100+index),mask:'255.255.255.0',gw:address(1)});
+  if(c.dnsmode==='auto') Object.assign(c,{dns:c.ipmode==='auto'?address(1):'',alt:''});
+  return c;
+}
+function pcName(i){return i===0?'PC-01':'PC-02';}
+function status(note=''){
+  byId('status').textContent=pcName(client)+' · Ethernet · Red '+address(0)+'/24'+(note?' · '+note:'');
+  byId('scenario').textContent='Router y DNS: '+address(1)+' · Ámbito DHCP: '+address(100)+' – '+address(119)+' · Máscara: 255.255.255.0.';
+}
+byId('station').onchange=e=>{
+  if(!e.target.checkValidity() || !Number.isInteger(e.target.valueAsNumber)){
+    e.target.reportValidity(); e.target.value=number;return;
+  }
+  number=e.target.valueAsNumber;status();
+};
+byId('pc').onchange=e=>{client=Number(e.target.value);status();};
+document.querySelectorAll('.close,.close-plain').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+function openEther(){draft={...pair()[client]};byId('ether').showModal();}
+byId('adapter').onclick=openEther;
+byId('adapter').oncontextmenu=e=>{e.preventDefault();openEther();};
+byId('ethok').onclick=()=>{pair()[client]=draft;byId('ether').close();status('Configuración aplicada');};
+function fields(){
+  for(const [id,mode] of [['addresses','ipmode'],['resolvers','dnsmode']]){
+    const off=form.elements[mode].value==='auto';
+    byId(id).classList.toggle('off',off);
+    byId(id).querySelectorAll('input').forEach(el=>el.disabled=off);
+  }
+  byId('error').textContent='';
+}
+function openIPv4(){
+  for(const mode of ['ipmode','dnsmode']) form.elements[mode].value=draft[mode];
+  for(const key of keys) byId(key).value=draft[key];
+  fields();byId('ipv4').showModal();
+}
+byId('props').onclick=openIPv4;byId('proto').ondblclick=openIPv4;
+form.onchange=fields;
+function ipNumber(s){
+  const parts=s.split('.');
+  if(parts.length!==4 || !parts.every(p=>/^(0|[1-9]\d{0,2})$/.test(p)&&Number(p)<256)) return null;
+  return parts.reduce((v,p)=>v*256+Number(p),0);
+}
+function validMask(value){
+  const mask=ipNumber(value);
+  return mask!==null && /^1+0*$/.test(mask.toString(2).padStart(32,'0'));
+}
+function sameSubnet(a,b,mask){return (ipNumber(a)&ipNumber(mask))===(ipNumber(b)&ipNumber(mask));}
+function validate(c){
+  if(c.ipmode==='manual'){
+    const ip=ipNumber(c.ip);
+    if(ip===null || ip===0 || ip>=0xe0000000 || c.ip.startsWith('127.') || c.ip.startsWith('0.')) return ['ip','Introduce una dirección IPv4 de equipo válida.'];
+    if(!validMask(c.mask)) return ['mask','Introduce una máscara de subred válida, por ejemplo 255.255.255.0.'];
+    const hostMask=(~ipNumber(c.mask))>>>0, host=(ip&hostMask)>>>0;
+    if(hostMask>1 && (host===0 || host===hostMask)) return ['ip','Esta dirección identifica la red o la difusión. Elige una dirección de equipo.'];
+    if(c.gw && ipNumber(c.gw)===null) return ['gw','Revisa los cuatro octetos de la puerta de enlace.'];
+  }
+  if(c.dnsmode==='manual'){
+    for(const key of ['dns','alt']) if(c[key] && ipNumber(c[key])===null) return [key,'Revisa la dirección del servidor DNS.'];
+    if(c.alt && !c.dns) return ['dns','Indica primero el servidor DNS preferido.'];
+  }
+  return null;
+}
+form.onsubmit=e=>{
+  e.preventDefault();
+  const c={ipmode:form.elements.ipmode.value,dnsmode:form.elements.dnsmode.value};
+  for(const key of keys) c[key]=byId(key).disabled?'':byId(key).value.trim();
+  const problem=validate(c);
+  if(problem){byId('error').textContent=problem[1];byId(problem[0]).focus();return;}
+  draft=c;byId('ipv4').close();
+};
+const help='Comandos disponibles: ipconfig, ipconfig /all, ping <dirección IPv4>, cls y help.';
+function config(c,all){
+  const out=['Configuración IP de Windows','', 'Adaptador de Ethernet Ethernet:'];
+  if(all) out.push('   Nombre del equipo . . . . . . : '+pcName(client),'   DHCP habilitado . . . . . . . : '+(c.ipmode==='auto'?'Sí':'No'));
+  out.push('   Dirección IPv4. . . . . . . . : '+c.ip,'   Máscara de subred . . . . . . : '+c.mask,'   Puerta de enlace predeterminada: '+(c.gw||'—'));
+  if(all){
+    if(c.ipmode==='auto') out.push('   Servidor DHCP . . . . . . . . : '+address(1));
+    out.push('   Servidores DNS. . . . . . . . : '+([c.dns,c.alt].filter(Boolean).join(', ')||'—'));
+  }
+  return out.join('\n');
+}
+function ping(c,target){
+  if(ipNumber(target)===null) return 'Uso: ping <dirección IPv4>';
+  const peer=effective(1-client),router=address(1);
+  let ok=target===c.ip || target==='127.0.0.1';
+  const conflict=c.ip===router || c.ip===peer.ip;
+  if(!conflict && sameSubnet(c.ip,target,c.mask)){
+    if(target===router) ok=sameSubnet(c.ip,router,'255.255.255.0');
+    if(target===peer.ip && peer.ip!==router) ok=sameSubnet(target,c.ip,peer.mask);
+  }
+  const lines=['Haciendo ping a '+target+' con 32 bytes de datos:'];
+  for(let i=0;i<4;i++) lines.push(ok?'Respuesta desde '+target+': bytes=32 tiempo<1ms TTL=128':'Tiempo de espera agotado para esta solicitud.');
+  lines.push('','Paquetes: enviados = 4, recibidos = '+(ok?'4, perdidos = 0 (0% perdidos)':'0, perdidos = 4 (100% perdidos)'));
+  if(conflict && !ok) lines.push('Diagnóstico: hay una dirección IP duplicada en la LAN.');
+  return lines.join('\n');
+}
+byId('cmd').onclick=()=>{
+  byId('ctitle').textContent='Símbolo del sistema · '+pcName(client);
+  byId('log').textContent='Consola de red simulada · '+pcName(client)+'\n'+help+'\n';
+  byId('line').value='';byId('terminal').showModal();byId('line').focus();
+};
+byId('command').onsubmit=e=>{
+  e.preventDefault();const command=byId('line').value.trim().toLowerCase().replace(/\s+/g,' ');if(!command)return;
+  let result;
+  if(command==='cls'){byId('log').textContent='';byId('line').value='';return;}
+  if(command==='ipconfig' || command==='ipconfig /all') result=config(effective(client),command.endsWith('/all'));
+  else if(command==='ping' || command.startsWith('ping ')) result=ping(effective(client),command.slice(5));
+  else result=command==='help'?help:'Comando no reconocido. '+help;
+  byId('log').textContent+='\nC:\\Aula>'+command+'\n'+result+'\n';
+  const scroll=document.querySelector('.scroll');scroll.scrollTop=scroll.scrollHeight;byId('line').value='';byId('line').focus();
+};
+status();
+</script></body></html>

@@ -302,12 +302,12 @@ En este proceso intervienen un **cliente DHCP** y un **servidor DHCP**. Al conec
 
 En una red doméstica o de pequeña oficina (SOHO), el **router** que suministra el proveedor de Internet suele actuar como servidor DHCP. Un punto de acceso wifi que se limita a conectar los dispositivos inalámbricos a la red local permite que estos utilicen el servidor DHCP del router.
 
-| Parámetro del servidor DHCP            | ¿Para qué sirve?                                                                                                                                                                                                                                           |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dirección IP inicial**               | Indica la primera dirección del rango que el servidor puede asignar.                                                                                                                                                                                       |
-| **Número de direcciones**              | Determina el tamaño del rango. Por ejemplo, si la dirección inicial es `192.168.1.100` y se habilitan 50 direcciones, el rango va de `192.168.1.100` a `192.168.1.149`, ambas incluidas. Algunos routers permiten indicar directamente la dirección final. |
-| **Tiempo de concesión** (_lease time_) | Indica durante cuánto tiempo puede utilizar el cliente la dirección IP asignada. El cliente suele solicitar la renovación antes de que venza la concesión.                                                                                                 |
-| **Reservas por dirección MAC**         | Permiten que un dispositivo concreto, como una impresora, reciba siempre la misma dirección IP mediante DHCP.                                                                                                                                              |
+| Parámetro del servidor DHCP            | ¿Para qué sirve?                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Dirección IP inicial**               | Indica la primera dirección del rango que el servidor puede asignar.                                                                                                                                                                                                                                                                 |
+| **Número de direcciones**              | Determina el tamaño del rango. Por ejemplo, si la dirección inicial es `192.168.1.100` y se habilitan 50 direcciones, el rango va de `192.168.1.100` a `192.168.1.149`, ambas incluidas. Algunos routers permiten indicar directamente la dirección final. En algunos casos, este parámetro se especifica por la dirección IP final. |
+| **Tiempo de concesión** (_lease time_) | Indica durante cuánto tiempo puede utilizar el cliente la dirección IP asignada. El cliente suele solicitar la renovación antes de que venza la concesión.                                                                                                                                                                           |
+| **Reservas por dirección MAC**         | Permiten que un dispositivo concreto, como una impresora, reciba siempre la misma dirección IP mediante DHCP.                                                                                                                                                                                                                        |
 
 Para evitar **conflictos de direcciones IP**, las direcciones configuradas manualmente en los equipos deben quedar fuera del rango de asignación dinámica o excluirse de él en el servidor DHCP. Por ejemplo, si el router reparte direcciones entre `192.168.1.100` y `192.168.1.149`, se puede configurar una impresora con `192.168.1.20`, siempre que esa dirección pertenezca a la misma subred y esté libre.
 
@@ -317,6 +317,8 @@ Para evitar **conflictos de direcciones IP**, las direcciones configuradas manua
    > 	- **Dirección IP inicial** del rango de asignación.
    > 	- **Número de direcciones IP** que puede asignar el servidor.
    > 	- **Tiempo de concesión** (_lease time_), con su unidad.
+   > 	- **Puerta de enlace.**
+   > 	- **DNS**
    > 	- **Reservas por dirección MAC**, si las hay. Para cada reserva, indica el dispositivo, su dirección MAC y la dirección IP reservada.
 >
 
@@ -355,10 +357,6 @@ Además, suele incorporar servicios como DHCP, retransmisión DNS, NAT y cortafu
 > 	- **Servicio DHCP** (apartado 5 del documento). Configura la ip inicial y final del intervalo. Tiempo de concesión, puerta de enlace y DNSs.
 >
 > **OJO: Los datos de configuración deben coincidir con los indicados en el esquema**
-
-
-
-
 
 # 5. Infraestructura de una red inalámbrica
 

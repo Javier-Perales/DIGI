@@ -360,61 +360,121 @@ Además, suele incorporar servicios como DHCP, retransmisión DNS, NAT y cortafu
 
 # 5. Infraestructura de una red inalámbrica
 
-Hasta ahora hemos estudiado cómo interconectar dispositivos mediante cables de red Ethernet y cómo configurar los parámetros necesarios para que puedan comunicarse dentro de una red de área local y acceder a Internet.
-
-Sin embargo, muchos de los dispositivos que utilizamos habitualmente, como teléfonos móviles, tablets, ordenadores portátiles o dispositivos domóticos, necesitan conectarse a la red sin utilizar cables.
-
 Una **WLAN (Wireless Local Area Network)** es una red de área local inalámbrica en la que los dispositivos se comunican mediante ondas electromagnéticas, en lugar de utilizar cables de red.
 
-La tecnología más utilizada para implementar este tipo de redes es **Wi-Fi**, basada en la familia de estándares IEEE 802.11.
+El dispositivo de interconexión que permite conectar dispositivos inalámbricos a una red local se denomina **punto de acceso inalámbrico (Access Point o AP)**. Habitualmente, el punto de acceso se conecta mediante un cable Ethernet a un switch de la red local y se comunica con los dispositivos inalámbricos mediante ondas de radio.
 
-## 5.1 Wi-Fi e Internet
+>[!info] Redes SOHO y router ISP
+>Como ya hemos visto, en redes domésticas y pequeñas oficinas (SOHO), el router que nos proporciona nuestro proveedor de Internet (ISP) suele incorporar uno o varios módulos de radio que realizan las funciones de punto de acceso inalámbrico.
+>
+>Por tanto, no es necesario disponer de un punto de acceso independiente si el propio router proporciona suficiente cobertura inalámbrica.
 
-Aunque habitualmente utilizamos los términos Wi-Fi e Internet como si fueran sinónimos, hacen referencia a conceptos diferentes:
+### 5.1.1 Otras características físicas de los AP
+**Interfaz Ethernet.** Velocidad de conexión del punto de acceso con la red cableada: 100 Mbps, 1 Gbps, 2,5 Gbps, etc. Puede convertirse en un cuello de botella.
+![[recursos/PA_ethernet.png|300]]
+**PoE (Power over Ethernet).** Permite alimentar eléctricamente un dispositivo utilizando el mismo cable Ethernet por el que se transmiten los datos.
 
-- **Wi-Fi:** tecnología que permite conectar dispositivos a una red local de forma inalámbrica.
-- **Internet:** red mundial que interconecta millones de redes y dispositivos.
+![[recursos/PA_poe.png|300]]
 
-Por tanto, podemos estar conectados a una red Wi-Fi sin disponer de acceso a Internet. En esta situación, podríamos seguir comunicándonos con otros dispositivos de nuestra red local, como una impresora de red o un servidor de archivos, siempre que la configuración de la red lo permita.
+**Tipo de instalación.** Interior, exterior, montaje en techo, montaje en pared y resistencia a condiciones ambientales.
 
-## 5.2 Infraestructura de una red inalámbrica
-### 5.2.1. Punto de acceso inalámbrico (AP)
+**Antenas**. Número de antenas, internas o externas.
 
-Un **punto de acceso inalámbrico (Access Point o AP)** es un dispositivo de interconexión que permite conectar dispositivos inalámbricos a una red de área local.
+### 5.1.2  Identificación de las redes inalámbricas: SSID, ESSID y BSSID
+Cuando queremos conectarnos a una red inalámbrica, nuestro dispositivo realiza una búsqueda de las redes Wi-Fi disponibles en su entorno.
 
-Su función es similar a la de un switch en una red cableada, aunque utiliza ondas electromagnéticas para comunicarse con los dispositivos inalámbricos.
+Los puntos de acceso anuncian periódicamente información sobre las redes inalámbricas que proporcionan, permitiendo que otros dispositivos puedan detectarlas.
 
-**Generalmente, un punto de acceso se conecta mediante un cable Ethernet a un switch de la red local.**
-![[recursos/puntosdeacceso.png]]
+**SSID (Service Set Identifier)**
+El **SSID** es el nombre que identifica una red inalámbrica. Es el nombre que visualizamos cuando buscamos las redes Wi-Fi disponibles desde un ordenador, teléfono móvil o tablet.
 
-Un punto de acceso no necesita realizar las funciones de un router ni de un servidor DHCP. Su función principal es proporcionar conectividad inalámbrica a una red existente.
+**El SSID puede tener una longitud máxima de 32 caracteres.**
 
-### 5.2.2 Adaptador de red inalámbrico
+Por ejemplo:
+- `DigiLab_Oficina`
+- `DigiLab_Invitados`
+- `DigiLab_Almacen`
 
-Para conectarse a una red Wi-Fi, los dispositivos deben disponer de un adaptador de red inalámbrico.
+>[!info] Diferentes SSID con un mismo PA
+>Un mismo punto de acceso puede proporcionar varias redes inalámbricas, cada una de ellas identificada mediante un SSID diferente.
 
-Este adaptador se encarga de transmitir y recibir información mediante ondas electromagnéticas.
+**ESSID (Extended Service Set Identifier)**
+Cuando necesitamos proporcionar cobertura inalámbrica en instalaciones de gran tamaño, podemos utilizar varios puntos de acceso que forman parte de una misma red inalámbrica.
 
-Actualmente, la mayoría de los teléfonos móviles, tablets y ordenadores portátiles incorporan un adaptador inalámbrico.
+Estos puntos de acceso pueden configurarse con el mismo SSID y los mismos parámetros de seguridad, permitiendo que los usuarios se desplacen por las instalaciones sin tener que seleccionar manualmente otra red.
 
-### 5.2.3 El router inalámbrico del ISP
+En este contexto, se utiliza el término **ESSID** para hacer referencia al nombre común de la red inalámbrica proporcionada por varios puntos de acceso que forman un conjunto de servicios extendido (ESS).
 
-Como hemos comentado en el punto anterior, en redes domésticas y pequeñas oficinas (SOHO), no es habitual disponer de un dispositivo independiente para realizar cada una de las funciones de interconexión.
+>[!info]
+>En la práctica, los términos SSID y ESSID suelen utilizarse indistintamente. No son dos parámetros de configuración diferentes.
 
-El router que nos proporciona nuestro proveedor de Internet (ISP) suele integrar varios dispositivos en un único equipo:
+**BSSID (Basic Service Set Identifier)**
+El **BSSID** es un identificador de **48 bits** que permite identificar de forma individual cada conjunto básico de servicios inalámbricos (BSS).
 
-|Componente|Función|
-|---|---|
-|Router|Interconecta nuestra red local con otras redes.|
-|Switch|Interconecta dispositivos mediante cables Ethernet.|
-|Punto de acceso|Interconecta dispositivos mediante Wi-Fi.|
-|ONT integrada, si dispone de ella|Termina la conexión de fibra óptica del operador.|
+En una red Wi-Fi con infraestructura, tiene formato de dirección MAC y está asociado a una interfaz inalámbrica física o virtual de un punto de acceso.
 
-Además, suele proporcionar servicios como DHCP, NAT y cortafuegos.
+A diferencia del SSID, que puede ser compartido por varios puntos de acceso, cada BSS dispone normalmente de su propio BSSID.
+![[recursos/essid.png]]
 
-## 5.3 Características de las comunicaciones Wi-Fi
+**Roaming inalámbrico**
+El **roaming** es el proceso mediante el cual un dispositivo inalámbrico cambia su conexión de un punto de acceso a otro perteneciente a la misma infraestructura inalámbrica.
 
-### 5.3.1 Bandas de frecuencia
+Por ejemplo, cuando un empleado se desplaza desde la recepción hasta el almacén, su teléfono móvil puede cambiar de punto de acceso en función de las condiciones de la señal.
+
+Durante este proceso:
+- El SSID permanece constante.
+- El BSSID cambia al conectarnos a otro BSS.
+- La dirección IP puede mantenerse si los puntos de acceso pertenecen a la misma red IP.
+- No es necesario introducir nuevamente la contraseña si la configuración es compatible.
+
+**Un punto de acceso con varios BSSID**
+También puede darse la situación inversa: que un único punto de acceso físico proporcione varios BSSID.
+
+Por ejemplo, un router que proporciona conectividad en las bandas de 2,4 GHz y 5 GHz, utilizando el mismo SSID.
+
+![[recursos/multiplesBSSID.png|450]]
+
+Otra de las aplicaciones más habituales de esta funcionalidad es la creación de una **red de invitados**, cuya finalidad es proporcionar acceso a Internet a visitantes o clientes sin permitirles acceder a los recursos privados de la empresa.
+
+![[recursos/redInvitados.png|450]]
+## 5.2 Cobertura y rendimiento de las comunicaciones
+A diferencia de las redes cableadas, en las comunicaciones inalámbricas las condiciones de transmisión pueden variar considerablemente dependiendo de la ubicación de los dispositivos, la distancia al punto de acceso y los obstáculos existentes.
+
+Para valorar la calidad de una conexión inalámbrica debemos conocer los siguientes conceptos:
+- Intensidad de la señal recibida.
+- Atenuación de la señal.
+- Cobertura inalámbrica.
+- Velocidad de transmisión.
+
+>[!warning] ¿Una mayor intensidad de señal implica siempre una mayor velocidad de conexión?
+>No necesariamente. Podemos recibir una señal muy intensa de un punto de acceso y, sin embargo, tener una conexión lenta debido a la congestión del canal, las interferencias o las limitaciones de acceso a Internet.
+
+### 5.2.2 Atenuación de la señal
+La **atenuación** es la pérdida de potencia que experimenta una señal durante su propagación desde el dispositivo emisor hasta el dispositivo receptor.
+
+Cuando un punto de acceso emite una señal inalámbrica, esta se propaga por el entorno. A medida que aumenta la distancia recorrida o la señal atraviesa diferentes obstáculos, la potencia recibida generalmente disminuye.
+
+La cobertura de un punto de acceso no es uniforme ni ilimitada, sino que depende de diferentes factores.
+
+**Distancia al punto de acceso**
+A medida que aumenta la distancia entre el punto de acceso y el dispositivo inalámbrico, generalmente disminuye la potencia de la señal recibida.
+
+**Obstáculos y materiales**
+Cuando una señal inalámbrica atraviesa un obstáculo, parte de su energía puede ser absorbida o reflejada.
+La atenuación provocada por un obstáculo depende fundamentalmente del material del que está construido, de su grosor y de la frecuencia de la señal.
+
+![[recursos/atenuacion.png|400]]
+
+**Banda de frecuencia utilizada**
+Las señales de mayor frecuencia suelen experimentar una mayor pérdida de potencia durante su propagación. Por este motivo, la banda de 2,4 GHz suele proporcionar una mayor cobertura que las bandas de 5 GHz y 6 GHz.
+
+**Ruido e interferencias**
+En el entorno pueden existir otras señales electromagnéticas que dificulten la interpretación de la información recibida.
+
+Para valorar esta situación se utiliza un parámetro denominado **SNR (Signal-to-Noise Ratio)** o relación señal-ruido.
+
+El SNR indica la diferencia entre la potencia de la señal recibida y la potencia del ruido de fondo. Se expresa en dB.
+### 5.2.3 Bandas de frecuencia
 Las comunicaciones inalámbricas utilizan ondas electromagnéticas para transmitir información entre los dispositivos.
 
 Una de las características de estas ondas es su **frecuencia**, que indica el número de oscilaciones que realiza una onda en un segundo. **Se mide en hercios (Hz)**.
@@ -442,7 +502,51 @@ Las redes Wi-Fi utilizan principalmente tres bandas de frecuencia.
 | Velocidad potencial       | Menor    | Alta  | Alta              |
 | Congestión habitual       | Alta     | Menor | Generalmente baja |
 | Compatibilidad            | Muy alta | Alta  | Más limitada      |
-### 5.3.2 Estándares Wi-Fi
+## 5.3 Seguridad de las comunicaciones inalámbricas
+A diferencia de las redes cableadas, en las que generalmente necesitamos acceder físicamente a la infraestructura de red, las señales de una red inalámbrica pueden propagarse fuera de las instalaciones.
+
+Por ejemplo, una persona situada en la calle podría detectar la red Wi-Fi de una empresa e intentar conectarse a ella.
+
+Por este motivo, los puntos de acceso inalámbricos incorporan mecanismos de seguridad que permiten controlar el acceso a la red y proteger la información transmitida.
+
+### 5.3.1 Autenticación y cifrado
+En la seguridad de las comunicaciones inalámbricas debemos diferenciar dos conceptos:
+
+- **Autenticación:** permite verificar que un dispositivo o usuario está autorizado para acceder a la red inalámbrica. En redes domésticas y pequeñas empresas se realiza habitualmente mediante una contraseña compartida.
+- **Cifrado:** permite proteger la información transmitida, transformándola de manera que no pueda ser interpretada por personas no autorizadas.
+
+### 5.3.2 Protocolos de seguridad Wi-Fi
+A lo largo del tiempo se han desarrollado diferentes protocolos para proteger las comunicaciones inalámbricas.
+
+Cuando accedemos al panel de configuración de un punto de acceso, podemos encontrar las siguientes opciones de seguridad:
+
+|Protocolo|Descripción|Seguridad|
+|---|---|---|
+|Open|Red abierta, sin contraseña ni cifrado convencional.|Insegura|
+|WEP|Primer protocolo de seguridad Wi-Fi.|Obsoleto|
+|WPA|Sustituto inicial de WEP.|Obsoleto|
+|WPA2|Protocolo ampliamente utilizado.|Seguro utilizando AES y una contraseña robusta|
+|WPA3|Evolución de WPA2 que incorpora mejoras de seguridad.|Recomendado|
+
+Los protocolos WPA2 y WPA3 disponen de dos modalidades de funcionamiento:
+- **Personal:** utiliza una contraseña compartida por los usuarios de la red. Es la modalidad habitual en viviendas y pequeñas empresas.
+- **Enterprise:** utiliza un sistema de autenticación individualizado para cada usuario. Es habitual en grandes empresas y centros educativos.
+
+>[!warning] Configuración de seguridad WiFi en redes SOHO
+>Para la configuración de redes domésticas y pequeñas oficinas utilizaremos preferentemente **WPA3-Personal** o, si existen problemas de compatibilidad, **WPA2-Personal con cifrado AES**.
+
+En el panel de administración de un punto de acceso encontraremos habitualmente un apartado denominado _Wireless Security_, donde podremos configurar los parámetros de seguridad de la red inalámbrica.
+
+**WPS (Wi-Fi Protected Setup)**
+WPS es una funcionalidad que facilita la conexión de dispositivos a una red inalámbrica sin necesidad de introducir manualmente la contraseña.
+
+Generalmente, se realiza mediante la pulsación de un botón del punto de acceso o mediante un código PIN.
+
+Debido a los problemas de seguridad asociados a algunos métodos de WPS, especialmente los basados en PIN, es recomendable mantener esta funcionalidad desactivada.
+
+## 5.4 Estándares y canales de comunicación
+
+### 5.4.1 Estándares Wi-Fi
 
 A lo largo del tiempo, la tecnología Wi-Fi ha ido evolucionando, mejorando la velocidad de transmisión, la eficiencia de las comunicaciones y la capacidad para gestionar múltiples dispositivos conectados simultáneamente.
 
@@ -464,16 +568,7 @@ Por ejemplo, si disponemos de un router Wi-Fi 7 y un ordenador portátil Wi-Fi 5
 >[!info] Recurso
 >En el siguiente [enlace](https://www.netspotapp.com/es/blog/wifi-standards/#IEEE_802_11_y_The_Standards_Body) puedes encontrar una tabla comparativa de los principales estándares de redes inalámbricas, incluyendo sus características técnicas, velocidades máximas de transmisión de datos y frecuencias de operación
 
-### 5.3.3 Velocidad de conexión
-Cuando consultamos las características técnicas de un router o de un adaptador de red inalámbrico, encontramos valores de velocidad expresados en Mbps o Gbps.
-
-
-
-También debemos distinguir la velocidad de nuestra red Wi-Fi de la velocidad de acceso a Internet contratada con el ISP.
-
-## 5.4 Canales de comunicación e interferencias
-
-### 5.4.1 Canales Wi-Fi
+### 5.4.1 Canales de comunicación
 Dentro de cada banda de frecuencia existen diferentes **canales de comunicación**.
 Un canal es una porción de la banda de frecuencia que utiliza un punto de acceso para comunicarse con los dispositivos inalámbricos.
 Podemos utilizar como símil una carretera con varios carriles. Todos los vehículos circulan por la misma carretera, pero distribuirlos entre diferentes carriles permite organizar mejor el tráfico.
@@ -485,45 +580,37 @@ Sin embargo, estos canales no son completamente independientes, ya que las frecu
 El ancho de banda de las **redes WiFi de 5GHz** es mucho más amplio que el de las de 2,4GHz, lo que permite tener hasta 24 canales que no se solapan entre sí.
 
 Otra característica de las redes wifi de 5GHz, es la posibilidad de **combinar canales en 40, 80 y 160MHz**, lo que permite aumentar la velocidad de transmisión de datos, aunque a costa de reducir el alcance de la señal.
+### 5.4.2 Intensidad de la señal
+Cuando un punto de acceso transmite una señal inalámbrica, los dispositivos que se encuentran dentro de su cobertura reciben dicha señal con mayor o menor intensidad.
 
-### 5.4.2 Interferencias y congestión
-Las comunicaciones inalámbricas pueden verse afectadas por diferentes factores:
-
-- Otros puntos de acceso Wi-Fi cercanos.
-- Dispositivos Bluetooth y otros equipos que utilizan frecuencias similares.
-- Electrodomésticos, como los hornos microondas, especialmente en la banda de 2,4 GHz.
-- La existencia de numerosos dispositivos transmitiendo simultáneamente.
-
-Las interferencias y la congestión pueden provocar una disminución de la velocidad, un aumento del tiempo de respuesta o incluso interrupciones de la conexión.
-
-Debemos diferenciar :
-
-- **Velocidad máxima teórica:** velocidad máxima que puede alcanzar una tecnología en determinadas condiciones ideales.
-- **Velocidad efectiva de transmisión:** velocidad real a la que podemos transferir información, atendiendo a las interferencias y congestión existentes.
-
-### 5.4.3 Factores que afectan a la cobertura
-
-- **Distancia**. A medida que nos alejamos del punto de acceso, la intensidad de la señal recibida generalmente disminuye.
-- **Obstáculos**. Las paredes, techos y elementos metálicos pueden atenuar la señal. Algunos materiales, como el hormigón armado, dificultan especialmente su propagación.
-- **Ubicación del punto de acceso**. Una ubicación elevada, despejada y próxima al centro de la zona que queremos cubrir suele proporcionar mejores resultados.
-- **Interferencias.** Una ubicación elevada, despejada y próxima al centro de la zona que queremos cubrir suele proporcionar mejores resultados.
-
-### 5.4.4 Intensidad de la señal Wi-Fi
-
-Habitualmente, nuestros dispositivos representan la intensidad de la señal Wi-Fi mediante un icono formado por varias barras o arcos.
-
-Sin embargo, para realizar un análisis técnico de una red inalámbrica necesitamos una medida más precisa.
+El **RSSI (Received Signal Strength Indicator)** es un indicador de la intensidad de la señal recibida por un dispositivo inalámbrico.
 
 La intensidad de la señal recibida suele expresarse en **dBm (decibelios referidos a un milivatio)**.
 
 En las comunicaciones Wi-Fi, los valores de intensidad de señal que recibimos habitualmente son negativos.
 
 Debemos tener en cuenta que cuanto más próximo a cero sea el valor, mayor será la potencia de la señal recibida.
+
 ![[recursos/intensidadseñal.png]]
 
-
 Una señal inferior a −80 dBm puede resultar insuficiente para mantener una conexión estable, mientras que una señal próxima a −50 dBm suele proporcionar buenas condiciones de comunicación.
+### 5.4.2 Interferencias y congestión
+Cuando varios puntos de acceso cercanos utilizan el mismo canal, deben compartir el medio de comunicación. Si utilizan canales parcialmente solapados, también pueden producirse interferencias.
 
->[!warning] ¿Una mayor intensidad de señal implica siempre una mayor velocidad de conexión?
->No necesariamente. Podemos recibir una señal muy intensa de un punto de acceso y, sin embargo, tener una conexión lenta debido a la congestión del canal, las interferencias o las limitaciones de acceso a Internet.
+Esta situación puede provocar una disminución de la velocidad de transmisión, un aumento del tiempo de respuesta e incluso interrupciones en la comunicación.
+
+![[recursos/wifianalyzer.png|350]]
+
+### 5.4.3 Selección y configuración del canal
+Los puntos de acceso permiten configurar el canal de comunicación de dos formas:
+- **Automática (Auto):** el punto de acceso selecciona el canal en función de las condiciones del entorno. 
+- **Manual:** el administrador selecciona un canal concreto, normalmente después de realizar un análisis del entorno inalámbrico.
+![[../../../Pasted image 20261209165555.png]]
+
+>[!question] A107.5 Configuración de la red inalámbrica
+>Utilizando el siguiente enlace [TP-Link XC220-G3v](https://emulator.tp-link.com/Emulator_0515/index.htm). Realiza las siguientes acciones y aporta capturas de forma ordenada, de cada una de las siguientes cuestiones, en el documento 'P1_Esquema_Conectividad.docx'
+>1. Configura dos redes inalámbricas para tu empresa. Una en el ancho de banda de 2.4Ghz y otra en el de 5GHz. El nombre del SSID deberá ser `NOMBRE_EMPRESA2.4` y `NOMBRE_EMPRESA5`. Las redes deberán estar configuradas en el estándar 802.11n y 802.11ac respectivamente, y con una configuración de seguridad robusta. La selección del canal se realizará de forma automática y con un ancho de 20MHz(2,4GHz) y Auto(5GHz).
+>   **OJO: Desactiva el slider de `Dirección de banda`**
+>2. Crea una segunda red inalámbrica para invitados con el SSID `NOMBRE EMPRESA GUEST`. Con la misma configuración de seguridad que la principal.
+>3. Verifica la desactivación de `WPS`
 
